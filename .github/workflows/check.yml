@@ -17,6 +17,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v3
       - name: Install req
-        run: pip install --chahe-dir -r requirements.txt
+        run: pip install --no-chahe-dir -r requirements.txt
       - name: Run test
         run: pytest server/tests
