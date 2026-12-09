@@ -10,3 +10,13 @@ jobs:
       #   run: pip install -r requirements.txt
       - name: pre-lint
         run: python -m compileall .
+  tests:
+    needs: [prelint]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+      - name: Install req
+        run: pip install --chahe-dir -r requirements.txt
+      - name: Run test
+        run: pytest server/tests
